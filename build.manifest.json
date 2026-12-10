@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "runTarget": "bundle_app_manifest",
+  "targets": [
+    {
+      "name": "check_backend_syntax",
+      "type": "test",
+      "inputs": [
+        "backend/src/app.js",
+        "backend/src/server.js",
+        "backend/src/config/prisma.js",
+        "backend/src/shared/response.js"
+      ],
+      "outputs": ["build/backend_syntax.ok"],
+      "command": "node",
+      "args": ["-c", "backend/src/server.js"],
+      "dependencies": []
+    },
+    {
+      "name": "bundle_app_manifest",
+      "type": "bundle",
+      "inputs": [
+        "backend/package.json",
+        "frontend/package.json",
+        "scripts/bundle-summary.cjs"
+      ],
+      "outputs": ["build/bundle_summary.json"],
+      "command": "node",
+      "args": ["scripts/bundle-summary.cjs"],
+      "dependencies": ["check_backend_syntax"]
+    }
+  ]
+}
